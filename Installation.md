@@ -1,7 +1,7 @@
 # Table of Contents
 - [Ubuntu 16.04](#linux-installation)
    1. [Prerequisites](#prerequisites)
-   1. [Installation](#installation)
+   1. [Installing](#installing)
    1. [Configuration](#configuration)
       1. [Configure gg](#configure-gg)
       1. [Configure Web Server](#configure-web-server)
