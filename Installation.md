@@ -1,5 +1,5 @@
 # Table of Contents
-- [Ubuntu 16.04](#linux-installation)
+- [Ubuntu 16.04](#ubuntu-1604)
    1. [Prerequisites](#prerequisites)
    1. [Installing](#installing)
    1. [Configuration](#configuration)
