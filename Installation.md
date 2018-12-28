@@ -1,8 +1,13 @@
 # Table of Contents
 - [Ubuntu 16.04](#linux-installation)
-  1. [Prerequisites](#prerequisites)
-  2. [Installation](#installation)
-  3. [Configuration](#configuration)
+   1. [Prerequisites](#prerequisites)
+   1. [Installation](#installation)
+   1. [Configuration](#configuration)
+      1. [Configure gg](#configure-gg)
+      1. [Configure Web Server](#configure-web-server)
+         - [Nginx](#nginx)
+         - [Apache](#apache)
+      1. [Import database](#import-database)
 - [Windows](#windows-installation)
 
 
@@ -36,7 +41,7 @@ cd /var/www/
 git clone https://github.com/Good-Old-Downloads/gg.git
 ```
 
-The code should now be in `/var/www/gg`. Change the directory and install the dependencies.
+The code should now be in `/var/www/gg`. Change the directory and install the dependencies using composer.
 ```
 cd gg
 composer install
@@ -106,9 +111,54 @@ $VKEYS = [
 ### Configure Web Server
 gg can be used with either Nginx or Apache.
 #### Nginx
+Make a new file: `/etc/nginx/sites-available/gg` and copy paste the following:
+```nginx
+server {
+        listen 443 ssl http2;
+        root /var/www/gg/web; # <-- must point to /web directory
+        index index.php
+        autoindex on;
+        location = /index.php {
+                try_files $uri =404;
+                fastcgi_pass unix:/var/run/php/php7.3-fpm.sock;
+                fastcgi_index index.php;
+                fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+                include fastcgi_params;
+        }
+        location / {
+            try_files $uri /index.php$is_args$args;
+        }
+        location ~ \.php$ {
+                return 404;
+        }
+        location ~ /\.ht {
+                deny all;
+        }
+}
+```
+
+Symlink the new config file to /etc/nginx/sites-enabled/gg
+```
+ln -sf /etc/nginx/sites-available/gg /etc/nginx/sites-enabled/gg
+```
+
+Check config syntax.
+```
+nginx -t
+```
+If no errors were found, tell nginx to reload.
+```
+nginx -s reload
+```
 
 #### Apache
 asdf
+
+### Import database
+```
+mysql -u root -p < /var/www/gg/db.sql
+```
+
 
 ***
 
