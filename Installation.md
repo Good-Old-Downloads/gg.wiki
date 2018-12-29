@@ -115,6 +115,7 @@ Make a new file: `/etc/nginx/sites-available/gg` and copy paste the following:
 ```nginx
 server {
         listen 443 ssl http2;
+        server_name example.com;
         root /var/www/gg/web; # <-- must point to /web directory
         index index.php
         autoindex on;
@@ -152,7 +153,27 @@ nginx -s reload
 ```
 
 #### Apache
-asdf
+Make a new vhost config `/etc/apache2/sites-available/gg.conf`
+```xml
+<VirtualHost *:80>
+    ServerAdmin admin@example.com
+    ServerName example.com
+    ServerAlias www.example.com
+    DocumentRoot /var/www/gg/web
+    ErrorLog ${APACHE_LOG_DIR}/error_gg.log
+    CustomLog ${APACHE_LOG_DIR}/access_gg.log combined
+</VirtualHost>
+```
+
+Enable the New vhost
+```
+a2ensite gg.conf
+```
+
+Restart the apache2 service
+```
+service apache2 restart
+```
 
 ### Import database
 ```
