@@ -137,7 +137,7 @@ server {
 }
 ```
 
-Symlink the new config file to /etc/nginx/sites-enabled/gg
+Symlink the new config file to `/etc/nginx/sites-enabled/gg`
 ```
 ln -sf /etc/nginx/sites-available/gg /etc/nginx/sites-enabled/gg
 ```
