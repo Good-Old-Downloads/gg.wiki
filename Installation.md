@@ -153,6 +153,16 @@ nginx -s reload
 ```
 
 #### Apache
+Install the PHP Apache2 module.
+```
+apt install libapache2-mod-php
+```
+Enable the module.
+```
+a2enmod php7.3
+```
+
+
 Make a new vhost config `/etc/apache2/sites-available/gg.conf`
 ```xml
 <VirtualHost *:80>
